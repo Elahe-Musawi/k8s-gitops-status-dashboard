@@ -4,10 +4,12 @@ metadata:
   name: status-dashboard-config
   namespace: status-dashboard
 data:
+  # healthUrl is requested by the browser: UP if reachable, DOWN on error/timeout.
+  # Entries without healthUrl (e.g. databases) are shown as UNKNOWN.
   services.json: |
     [
-      { "name": "API Gateway",  "url": "api.example.internal:8080" },
-      { "name": "Auth Service", "url": "auth.example.internal:9000" },
-      { "name": "Database",     "url": "db.example.internal:5432" },
-      { "name": "Cache",        "url": "cache.example.internal:6379" }
+      { "name": "Status Dashboard", "url": "status-dashboard (this app)", "healthUrl": "/" },
+      { "name": "Kubernetes Docs",  "url": "kubernetes.io",               "healthUrl": "https://kubernetes.io/" },
+      { "name": "Argo CD Docs",     "url": "argo-cd.readthedocs.io",      "healthUrl": "https://argo-cd.readthedocs.io/" },
+      { "name": "Database",         "url": "db.example.internal:5432" }
     ]
